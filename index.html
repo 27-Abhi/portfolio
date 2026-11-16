@@ -8,52 +8,96 @@
   <meta property="og:title" content="Abhinav Kuppasad — AI/ML Engineer">
   <meta property="og:description" content="AI/ML Engineer building production voice and conversational AI systems, LangGraph agents, and hybrid RAG pipelines.">
   <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="container">
-    <header class="site-header">
-      <div class="header-top">
-        <div>
-          <h1 id="profile-name">Abhinav Kuppasad</h1>
-          <p class="subtitle" id="profile-meta"></p>
-        </div>
-        <div class="header-actions">
-          <button type="button" class="text-btn" id="theme-toggle" aria-label="Toggle color theme">Dark</button>
-          <a id="resume-btn" class="resume-btn" href="resume.pdf" download="Abhinav_Kuppasad_Resume.pdf">
-            Resume <span aria-hidden="true">↓</span>
-          </a>
-        </div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" id="nav-brand">Abhinav Kuppasad</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme"></button>
+        <a id="nav-resume-btn" class="btn btn-primary btn-sm" href="resume.pdf" download="Abhinav_Kuppasad_Resume.pdf">
+          Resume
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
       </div>
+    </div>
+  </header>
 
-      <p class="bio" id="profile-bio"></p>
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="hero-kicker" id="profile-meta"></p>
+      <h1 class="hero-title" id="profile-name">Abhinav Kuppasad</h1>
+      <p class="hero-bio" id="profile-bio"></p>
 
-      <nav class="links-row" id="profile-links" aria-label="Social and contact links"></nav>
-    </header>
-
-    <section aria-labelledby="heading-experience">
-      <h2 id="heading-experience">Experience</h2>
-      <div id="experience-list"></div>
+      <div class="hero-actions">
+        <a id="hero-resume-btn" class="btn btn-primary" href="resume.pdf" download="Abhinav_Kuppasad_Resume.pdf">
+          Download Resume
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+        <div class="hero-links" id="profile-links"></div>
+      </div>
     </section>
 
-    <section aria-labelledby="heading-projects">
-      <h2 id="heading-projects">Projects</h2>
-      <div id="projects-list"></div>
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="heading-experience">
+      <div class="section-head">
+        <h2 id="heading-experience">Experience</h2>
+      </div>
+      <div class="experience-list" id="experience-list"></div>
     </section>
 
-    <section aria-labelledby="heading-skills">
-      <h2 id="heading-skills">Skills</h2>
-      <div id="skills-list"></div>
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="heading-projects">
+      <div class="section-head">
+        <h2 id="heading-projects">Selected Projects</h2>
+      </div>
+      <div class="projects-grid" id="projects-list"></div>
     </section>
 
-    <section aria-labelledby="heading-education">
-      <h2 id="heading-education">Education</h2>
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="heading-skills">
+      <div class="section-head">
+        <h2 id="heading-skills">Technical Skills</h2>
+      </div>
+      <div class="skills-grid" id="skills-list"></div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education" aria-labelledby="heading-education">
+      <div class="section-head">
+        <h2 id="heading-education">Education</h2>
+      </div>
       <div id="education-block"></div>
     </section>
 
+    <!-- Footer -->
     <footer class="site-footer">
-      <span id="footer-copy"></span>
-      <button type="button" class="text-btn" id="copy-email">Copy email</button>
+      <div class="footer-left" id="footer-copy"></div>
+      <div class="footer-right">
+        <button type="button" class="btn btn-ghost btn-sm" id="copy-email">Copy email</button>
+        <a href="#top" class="btn btn-ghost btn-sm">Top ↑</a>
+      </div>
     </footer>
   </main>
 
