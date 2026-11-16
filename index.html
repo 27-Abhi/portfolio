@@ -90,7 +90,7 @@
         <div class="hero-content">
           <div class="availability-badge">
             <span class="pulse-dot"></span>
-            <span>Available for AI/ML Roles • Bengaluru / Hybrid / Remote</span>
+            <span>Available for AI/ML Roles • Based in India (Remote / Hybrid)</span>
           </div>
 
           <h1 class="hero-title">
@@ -98,7 +98,7 @@
           </h1>
 
           <p class="hero-tagline">
-            I am <strong>Abhinav Kuppasad</strong>, an AI/ML Engineer with a focus on low-latency bidirectional voice telephony, stateful agentic workflows (LangGraph), and high-precision hybrid retrieval systems (RAG). Slashed speech infra costs by <strong>94%</strong> in production at ClaySys Technologies.
+            I am <strong>Abhinav Kuppasad</strong>, an AI/ML Engineer building production voice and conversational AI systems for enterprise banking—from bidirectional telephony pipelines and deterministic transaction authorization guards to hybrid RAG and LangGraph agents. Cut speech infrastructure costs by <strong>94%</strong> at ClaySys Technologies.
           </p>
 
           <div class="hero-metrics-strip">
@@ -108,11 +108,11 @@
             </div>
             <div class="metric-item">
               <span class="metric-val">&lt;0.5ms</span>
-              <span class="metric-lbl">Intent Routing</span>
+              <span class="metric-lbl">Intent Routing (PolicyDesk)</span>
             </div>
             <div class="metric-item">
-              <span class="metric-val purple">Duplex</span>
-              <span class="metric-lbl">Voice & WebSockets</span>
+              <span class="metric-val purple">Fail-Closed</span>
+              <span class="metric-lbl">Payment Guard & Auth</span>
             </div>
           </div>
 
@@ -206,7 +206,7 @@
           <div class="pillar-card">
             <div class="pillar-icon cyan">🎙️</div>
             <h3>Voice AI & Telephony</h3>
-            <p>Duplex audio streaming over WebSockets and Twilio Media Streams. Integrated Faster Whisper, NeMo Parakeet, Kokoro, and Piper with dynamic playback buffer sequencing and barge-in handling.</p>
+            <p>Bidirectional audio streaming over Twilio Media Streams and WebSockets. Replaced commercial vendors with Faster Whisper, NeMo Parakeet, Kokoro, and Piper with dynamic playback sequencing.</p>
             <div class="pill-tags">
               <span class="pill-tag">Twilio Media Streams</span>
               <span class="pill-tag">WebSockets</span>
@@ -218,13 +218,13 @@
 
           <div class="pillar-card">
             <div class="pillar-icon emerald">⚡</div>
-            <h3>Agentic Orchestration</h3>
-            <p>Deterministic routing and stateful LangGraph workflows. Designed human-in-the-loop review interrupts, multi-provider LLM failover, and sub-0.5ms intent routing before consuming LLM tokens.</p>
+            <h3>Agentic Orchestration & Guardrails</h3>
+            <p>Stateful LangGraph workflows with deterministic transaction authorization guards (fail-closed policies, SIM-swap checks, value-based holds), dynamic step-up auth (SMS OTP & face liveness), and sub-0.5ms intent routing.</p>
             <div class="pill-tags">
               <span class="pill-tag">LangGraph</span>
-              <span class="pill-tag">Stateful DAGs</span>
+              <span class="pill-tag">Fail-Closed Guards</span>
               <span class="pill-tag">Human-in-the-Loop</span>
-              <span class="pill-tag">Multi-Provider LLM</span>
+              <span class="pill-tag">Step-Up Auth</span>
             </div>
           </div>
 
@@ -321,10 +321,10 @@
               </p>
 
               <ul class="project-highlights">
-                <li>Built a stateful <strong>LangGraph workflow</strong> with a deterministic intent router (fuzzy matching & follow-up resolution) that routes incoming requests in <strong>&lt;0.5 ms</strong> without requiring an LLM call.</li>
-                <li>Implemented human-in-the-loop dispute review using <strong>LangGraph interrupt/resume</strong> patterns and Server-Sent Events (SSE) live updates.</li>
-                <li>Architected a <strong>parent-child RAG pipeline</strong> matching sentence-level chunks for retrieval precision while returning parent paragraphs for full semantic context, blocking answers below relevance thresholds.</li>
-                <li>Built a resilient multi-provider client supporting Claude, OpenAI, and local Ollama models with SMS OTP & TOTP authentication.</li>
+                <li>Built a stateful <strong>LangGraph workflow</strong> with a deterministic intent router (fuzzy matching & follow-up resolution) that routes queries in <strong>&lt;0.5 ms</strong> without calling an LLM.</li>
+                <li>Implemented a <strong>parent-child RAG pipeline</strong> matching sentence-level chunks for accuracy, returning full paragraphs for context, and blocking answers below a relevance threshold.</li>
+                <li>Added <strong>human-in-the-loop dispute review</strong> using LangGraph interrupt/resume with SSE status updates and 2FA (SMS OTP & TOTP), checkpointed in SQLite with PostgreSQL as the relational store.</li>
+                <li>Developed a multi-provider LLM client (Claude, OpenAI, local Ollama) and a customer-care escalation flow setting priority tiers (fraud, disputes, fees) with tracking tickets.</li>
               </ul>
 
               <div class="project-tech">
@@ -416,14 +416,15 @@
                 </div>
                 <div class="timeline-period">Sep 2024 – Present</div>
               </div>
-              <div class="timeline-location">Bengaluru / Remote, India</div>
+              <div class="timeline-location">India (Remote)</div>
 
               <ul class="timeline-bullets">
-                <li><strong>Slashed speech infrastructure costs by 94%</strong> by replacing commercial STT/TTS vendors with open-source models (Faster Whisper, NVIDIA NeMo Parakeet, Kokoro, Piper).</li>
-                <li>Engineered a real-time bidirectional voice pipeline streaming audio over <strong>Twilio Media Streams and WebSockets</strong>, connecting speech-to-text, LLM inference, and text-to-speech with low-latency playback sequencing.</li>
-                <li>Developed a conversational banking chatbot supporting voice and text for user onboarding and authentication; collaborated on face-liveness verification integrations and live-agent handoff.</li>
-                <li>Developed asynchronous <strong>FastAPI microservices</strong> for streaming inference and speech workflows, deployed via <strong>Docker and Kubernetes</strong>.</li>
-                <li>Debugged WebSocket streaming concurrency issues to eliminate latency spikes and stabilize voice turn-taking.</li>
+                <li><strong>Cut speech infrastructure costs by 94%</strong> by replacing commercial STT/TTS vendors with open-source models (Faster Whisper, NeMo Parakeet, Kokoro, Piper) for banking telephony, reducing end-to-end latency.</li>
+                <li>Engineered a <strong>deterministic transaction authorization guard</strong> in a LangGraph multi-agent banking assistant, intercepting every payment tool call with fail-closed policies on high-risk telephony signals (e.g., SIM-swap recency) and value-based holds for human fraud review.</li>
+                <li>Built <strong>dynamic in-conversation step-up authentication</strong> (SMS OTP and biometric face liveness) with velocity limiting and lockouts to mitigate brute-force and replay attacks.</li>
+                <li>Built a real-time voice pipeline streaming audio both ways over <strong>Twilio Media Streams and WebSockets</strong>, tying STT, the LLM, and TTS together with playback sequencing.</li>
+                <li>Developed a banking bot interface for voice and text covering user onboarding and authentication, collaborating with cross-functional teams on face-liveness verification and Twilio-based live-agent handoff integrations.</li>
+                <li>Developed async <strong>FastAPI microservices</strong> for streaming inference and speech workflows, deployed with <strong>Docker and Kubernetes</strong>, and debugged WebSocket streaming concurrency issues to improve response times.</li>
               </ul>
             </div>
           </div>
@@ -487,12 +488,12 @@
               <span class="category-icon">🎙️</span> Voice AI & Streaming
             </h3>
             <div class="skill-list">
-              <div class="skill-row"><span class="skill-name">Twilio Media Streams</span><span class="skill-badge">Production</span></div>
-              <div class="skill-row"><span class="skill-name">Duplex WebSockets</span><span class="skill-badge">Low-Latency</span></div>
-              <div class="skill-row"><span class="skill-name">Faster Whisper</span><span class="skill-badge">CTranslate2</span></div>
-              <div class="skill-row"><span class="skill-name">NVIDIA NeMo Parakeet</span><span class="skill-badge">ASR</span></div>
-              <div class="skill-row"><span class="skill-name">Kokoro & Piper</span><span class="skill-badge">Neural TTS</span></div>
-              <div class="skill-row"><span class="skill-name">Silero VAD / Turn-Taking</span><span class="skill-badge">Real-Time</span></div>
+              <div class="skill-row"><span class="skill-name">Twilio Media Streams</span><span class="skill-badge">Telephony</span></div>
+              <div class="skill-row"><span class="skill-name">WebSockets & Playback Sequencing</span><span class="skill-badge">Real-Time</span></div>
+              <div class="skill-row"><span class="skill-name">Faster Whisper</span><span class="skill-badge">STT</span></div>
+              <div class="skill-row"><span class="skill-name">NVIDIA NeMo Parakeet</span><span class="skill-badge">STT</span></div>
+              <div class="skill-row"><span class="skill-name">Kokoro, Piper & ElevenLabs</span><span class="skill-badge">TTS</span></div>
+              <div class="skill-row"><span class="skill-name">Voice Activity Detection (VAD)</span><span class="skill-badge">Audio</span></div>
             </div>
           </div>
 
@@ -502,12 +503,12 @@
               <span class="category-icon">🧠</span> GenAI & Orchestration
             </h3>
             <div class="skill-list">
-              <div class="skill-row"><span class="skill-name">LangGraph</span><span class="skill-badge">Stateful DAG</span></div>
-              <div class="skill-row"><span class="skill-name">Reciprocal Rank Fusion</span><span class="skill-badge">RRF</span></div>
-              <div class="skill-row"><span class="skill-name">Hybrid RAG (Vector + BM25)</span><span class="skill-badge">Production</span></div>
-              <div class="skill-row"><span class="skill-name">FlashRank Cross-Encoder</span><span class="skill-badge">Reranking</span></div>
-              <div class="skill-row"><span class="skill-name">LLM Evaluation / Benchmarks</span><span class="skill-badge">MRR / P@K</span></div>
-              <div class="skill-row"><span class="skill-name">Qdrant & FAISS</span><span class="skill-badge">Vector DB</span></div>
+              <div class="skill-row"><span class="skill-name">LangGraph & Agentic Workflows</span><span class="skill-badge">Orchestration</span></div>
+              <div class="skill-row"><span class="skill-name">Hybrid RAG (BM25 + RRF)</span><span class="skill-badge">Retrieval</span></div>
+              <div class="skill-row"><span class="skill-name">Cross-Encoders (FlashRank)</span><span class="skill-badge">Reranking</span></div>
+              <div class="skill-row"><span class="skill-name">LLM Eval (P@K, R@K, MRR)</span><span class="skill-badge">Evaluation</span></div>
+              <div class="skill-row"><span class="skill-name">Qdrant, FAISS & Sentence Transformers</span><span class="skill-badge">Vector DB</span></div>
+              <div class="skill-row"><span class="skill-name">Ollama & Hugging Face</span><span class="skill-badge">Models</span></div>
             </div>
           </div>
 
@@ -517,12 +518,12 @@
               <span class="category-icon">⚙️</span> Backend & Infrastructure
             </h3>
             <div class="skill-list">
-              <div class="skill-row"><span class="skill-name">FastAPI & AsyncIO</span><span class="skill-badge">High Concurrency</span></div>
-              <div class="skill-row"><span class="skill-name">Docker & Kubernetes</span><span class="skill-badge">Cloud</span></div>
+              <div class="skill-row"><span class="skill-name">FastAPI & AsyncIO</span><span class="skill-badge">Microservices</span></div>
+              <div class="skill-row"><span class="skill-name">Docker & Kubernetes</span><span class="skill-badge">Deployment</span></div>
               <div class="skill-row"><span class="skill-name">PostgreSQL & SQLite</span><span class="skill-badge">Databases</span></div>
-              <div class="skill-row"><span class="skill-name">Server-Sent Events (SSE)</span><span class="skill-badge">Streaming</span></div>
-              <div class="skill-row"><span class="skill-name">Python / JavaScript / SQL</span><span class="skill-badge">Languages</span></div>
-              <div class="skill-row"><span class="skill-name">Linux & Git CI/CD</span><span class="skill-badge">DevOps</span></div>
+              <div class="skill-row"><span class="skill-name">WebSockets, SSE & REST APIs</span><span class="skill-badge">Streaming</span></div>
+              <div class="skill-row"><span class="skill-name">Python, SQL, JavaScript, C#</span><span class="skill-badge">Languages</span></div>
+              <div class="skill-row"><span class="skill-name">Linux & Git</span><span class="skill-badge">Tooling</span></div>
             </div>
           </div>
         </div>
@@ -574,7 +575,7 @@
           </div>
 
           <p style="font-size: 0.88rem; color: var(--text-muted); font-family: var(--font-mono);">
-            Phone: +91 8999681766 • Location: Bengaluru, India (Open to Relocation & Remote)
+            Phone: +91 8999681766 • Location: Based in India (Remote & Relocation)
           </p>
         </div>
       </div>

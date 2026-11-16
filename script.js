@@ -99,49 +99,49 @@ function initNavbar() {
    ------------------------------------------------------------------- */
 const ARCHITECTURES = {
   voice: {
-    title: "Low-Latency Telephony & Streaming Voice Pipeline",
+    title: "Real-Time Telephony & Streaming Voice Pipeline",
     nodes: [
       {
         step: "01. Ingestion",
         title: "Twilio Media Streams",
-        tech: "WebSockets / μ-law 8kHz",
-        desc: "Bidirectional streaming audio via Twilio Media Streams over WebSocket. Handles raw audio chunks and continuous connection health.",
-        metric: "Streaming Latency: <15ms"
+        tech: "WebSockets / Bidirectional Audio",
+        desc: "Bidirectional streaming audio via Twilio Media Streams over WebSockets, handling continuous audio frames and live-agent handoff.",
+        metric: "Async FastAPI + Kubernetes"
       },
       {
         step: "02. VAD & Buffering",
         title: "Voice Activity Detection",
-        tech: "Silero VAD / Circular Buffer",
-        desc: "Real-time speech detection and silence gating to trigger instant turn-taking and avoid transmitting ambient acoustic background noise.",
-        metric: "Detection window: 30ms chunks"
+        tech: "VAD / Streaming Buffer",
+        desc: "Real-time voice activity detection and silence gating to segment caller speech and avoid processing background noise.",
+        metric: "WebSocket Concurrency Tuned"
       },
       {
         step: "03. Speech-to-Text",
         title: "Faster Whisper / NeMo",
-        tech: "CTranslate2 / Parakeet",
-        desc: "Self-hosted streaming ASR replacing high-cost APIs. Cut speech infra bills by 94% with high word accuracy for Indian English accents.",
-        metric: "ASR Inference: ~180ms"
+        tech: "Faster Whisper / NeMo Parakeet",
+        desc: "Self-hosted open-source ASR replacing commercial STT/TTS vendors, cutting speech infrastructure costs by 94%.",
+        metric: "Verified: -94% Speech Infra Cost"
       },
       {
-        step: "04. LLM Streaming",
-        title: "FastAPI Async Engine",
-        tech: "LangGraph / Async Generators",
-        desc: "Token-streaming LLM orchestration with intent check. First chunk yields within milliseconds to feed the speech synthesizer ahead of full completion.",
-        metric: "Time to First Token: <220ms"
+        step: "04. Agent & Auth Guard",
+        title: "LangGraph + Policy Guard",
+        tech: "LangGraph / FastAPI Async",
+        desc: "Multi-agent banking assistant with a deterministic transaction authorization guard (fail-closed SIM-swap policies, value-based holds) and step-up auth (SMS OTP & face liveness).",
+        metric: "Fail-Closed Payment Policy"
       },
       {
         step: "05. Text-to-Speech",
         title: "Kokoro & Piper TTS",
-        tech: "ONNX Runtime / Streaming",
-        desc: "Ultra-fast neural speech synthesis generating high-fidelity natural audio chunks sequentially without buffering entire paragraphs.",
-        metric: "TTS RTF (Real-Time Factor): 0.12x"
+        tech: "Kokoro / Piper / Open-Source TTS",
+        desc: "Open-source neural speech synthesis deployed in containerized FastAPI microservices for low-latency banking telephony.",
+        metric: "Open-Source Vendor Replacement"
       },
       {
         step: "06. Playback Sync",
         title: "Twilio Output Queue",
-        tech: "Barge-in / Packet Sequencing",
-        desc: "Audio playback sequencing over WebSockets with barge-in interruption detection to instantly clear buffer when caller starts speaking.",
-        metric: "Barge-in Cutoff: <50ms"
+        tech: "Playback Sequencing / WebSockets",
+        desc: "Ordered audio playback sequencing over Twilio Media Streams WebSockets for smooth conversational responses.",
+        metric: "Bidirectional Stream Sync"
       }
     ]
   },
@@ -150,45 +150,45 @@ const ARCHITECTURES = {
     nodes: [
       {
         step: "01. Input",
-        title: "Query Analysis",
-        tech: "FastAPI / Normalization",
-        desc: "Receives raw user query, strips noise, extracts lexical tokens and generates dense semantic embeddings simultaneously.",
-        metric: "Preprocessing: <3ms"
+        title: "Query & Chunking",
+        tech: "FastAPI / Parent-Child Chunks",
+        desc: "Multi-strategy chunking pipeline matching sentence-level chunks for retrieval precision while returning full parent paragraphs for context.",
+        metric: "Relevance Threshold Gating"
       },
       {
         step: "02. Dense Retrieval",
         title: "Vector Search",
-        tech: "Qdrant & FAISS / Cosine",
-        desc: "Performs top-K semantic nearest-neighbor retrieval on domain-specific vector indices.",
-        metric: "Dense Top-50: ~12ms"
+        tech: "Qdrant & FAISS / Embeddings",
+        desc: "Performs top-K semantic nearest-neighbor retrieval across Qdrant and FAISS vector indices.",
+        metric: "Qdrant + FAISS Dense Index"
       },
       {
         step: "03. Sparse Retrieval",
         title: "Lexical Retrieval",
         tech: "BM25 / Exact Term Match",
-        desc: "Captures strict keyword precision, acronyms, product SKUs and error codes that pure vector embeddings miss.",
-        metric: "BM25 Top-50: ~5ms"
+        desc: "Captures strict keyword precision, acronyms, policy codes, and domain terms that pure vector embeddings miss.",
+        metric: "Exact Lexical Matching"
       },
       {
         step: "04. Fusion",
         title: "Reciprocal Rank Fusion",
-        tech: "RRF Scoring (k=60)",
-        desc: "Merges dense semantic and lexical ranked lists into an unbiased combined score distribution without requiring score calibration.",
-        metric: "Fusion Latency: <1ms"
+        tech: "RRF Scoring",
+        desc: "Merges Qdrant dense, FAISS, and BM25 lexical ranked lists into a unified ranking without score calibration.",
+        metric: "Hybrid Multi-Index Fusion"
       },
       {
         step: "05. Cross-Encoder",
         title: "FlashRank Reranking",
-        tech: "MiniLM-L6-v2 Cross-Encoder",
-        desc: "Evaluates full query-passage joint attention for top candidate chunks, discarding low-confidence passages below relevance thresholds.",
-        metric: "Rerank Top-10: ~28ms"
+        tech: "FlashRank Cross-Encoder",
+        desc: "Re-ranks fused candidates with a FlashRank cross-encoder and blocks answers below relevance thresholds.",
+        metric: "Cross-Encoder Precision"
       },
       {
         step: "06. Evaluation",
         title: "Eval Harness & LLM",
-        tech: "Precision@K / LLM-as-Judge",
-        desc: "Automated regression monitoring evaluating Recall@K, MRR and factual grounding before returning the final response.",
-        metric: "Evaluation: Automated CI"
+        tech: "P@K / R@K / MRR / LLM-as-Judge",
+        desc: "Automated evaluation harness measuring Precision@K, Recall@K, MRR, and LLM-as-a-Judge answer correctness.",
+        metric: "Automated Retrieval & Answer Eval"
       }
     ]
   },
@@ -198,37 +198,37 @@ const ARCHITECTURES = {
       {
         step: "01. Intake",
         title: "Fast Intent Router",
-        tech: "Fuzzy / Exact / Regex",
-        desc: "Deterministic sub-0.5ms intent router resolves obvious routing, follow-up resolutions and cancellations without paying for an LLM call.",
-        metric: "Routing Latency: <0.5ms"
+        tech: "Fuzzy Matching / Follow-Up Resolution",
+        desc: "Deterministic intent router in PolicyDesk resolves queries and follow-ups in under 0.5 ms without calling an LLM.",
+        metric: "Verified: <0.5ms Intent Routing"
       },
       {
         step: "02. LangGraph DAG",
         title: "Stateful Graph Engine",
-        tech: "LangGraph / Memory Checkpointer",
-        desc: "Manages conversation state machine, branching logic, conditional transitions and checkpoint persistence across sessions.",
-        metric: "State Transition: <4ms"
+        tech: "LangGraph / SQLite + PostgreSQL",
+        desc: "Manages conversation state machine, checkpointed in SQLite with PostgreSQL as the relational store.",
+        metric: "Checkpointed State Persistence"
       },
       {
         step: "03. Tool Dispatch",
         title: "Multi-Provider LLM",
-        tech: "Claude / GPT-4o / Ollama",
-        desc: "Executes tool calls and query planning with automatic fallback to local Ollama models on API rate limit or outage.",
-        metric: "Fallback Resiliency: 99.9%"
+        tech: "Claude / OpenAI / Local Ollama",
+        desc: "Multi-provider LLM client with token-bucket rate limiting, exponential backoff, and intent-based model routing.",
+        metric: "Multi-Provider Failover"
       },
       {
-        step: "04. HITL Interrupt",
+        step: "04. HITL & 2FA",
         title: "Human-in-the-Loop Review",
-        tech: "Interrupt / Resume Pattern",
-        desc: "High-stakes operations (disputes, refunds, auth changes) pause workflow execution and alert agents for approval.",
-        metric: "Zero Hallucination Risk"
+        tech: "Interrupt / Resume + SMS OTP / TOTP",
+        desc: "Dispute review and high-risk actions pause via LangGraph interrupt/resume, protected by 2FA (SMS OTP and TOTP) and priority escalation tickets.",
+        metric: "Priority Escalation & 2FA"
       },
       {
         step: "05. Live Updates",
         title: "SSE Stream Engine",
         tech: "Server-Sent Events",
-        desc: "Streams graph node execution state, verification progress and final results live to the client UI.",
-        metric: "Real-Time Updates: 0ms lag"
+        desc: "Streams live workflow status updates and review outcomes directly to the client UI.",
+        metric: "Real-Time SSE Status Stream"
       }
     ]
   }
@@ -318,35 +318,35 @@ function initInteractiveTerminal() {
   • <span class="term-accent">contact</span>    - Email, LinkedIn, GitHub & phone
   • <span class="term-accent">clear</span>      - Clear terminal screen`,
 
-    metrics: () => `★ <b>94% Speech Cost Reduction</b> (ClaySys: Replaced commercial STT/TTS APIs with Faster Whisper, Kokoro, Piper)
-★ <b>&lt;0.5ms Intent Routing</b> (PolicyDesk: Sub-millisecond deterministic intent router without LLM API overhead)
-★ <b>Production Turn-Taking</b> (Twilio Media Streams + WebSocket duplex audio buffering & barge-in handling)
-★ <b>CGPA 8.97 / 10</b> (Don Bosco College of Engineering, Computer Engineering 2024)`,
+    metrics: () => `★ <b>94% Speech Cost Reduction</b> (ClaySys: Replaced commercial STT/TTS vendors with Faster Whisper, NeMo Parakeet, Kokoro, Piper)
+★ <b>Fail-Closed Payment Guard</b> (Intercepts every payment tool call on SIM-swap recency & value-based fraud holds)
+★ <b>&lt;0.5ms Intent Routing</b> (PolicyDesk: Deterministic intent router without calling an LLM)
+★ <b>CGPA 8.97 / 10</b> (Don Bosco College of Engineering, B.E. Computer Engineering 2024)`,
 
     voice: () => `<b>Voice AI Telephony Stack:</b>
-- Protocol: Twilio Media Streams & Duplex WebSockets (8kHz μ-law)
-- STT: Faster Whisper (CTranslate2) & NVIDIA NeMo Parakeet
-- TTS: Kokoro & Piper for ultra-low RTF neural speech synthesis
-- Turn-Taking: Audio chunk buffer sequencing with barge-in interruption handling
-- Microservices: Asynchronous FastAPI on Docker & Kubernetes`,
+- Protocol: Twilio Media Streams & Bidirectional WebSockets
+- STT: Faster Whisper & NVIDIA NeMo Parakeet
+- TTS: Kokoro, Piper & ElevenLabs
+- Sequencing: Playback sequencing, VAD, & live-agent handoff
+- Microservices: Async FastAPI on Docker & Kubernetes`,
 
-    projects: () => `1. <b>PolicyDesk</b>: Escalation-Aware Support Platform
-   - LangGraph stateful DAG, sentence-level Parent-Child RAG, HITL review, SSE updates.
+    projects: () => `1. <b>PolicyDesk</b>: Escalation-Aware Support & Dispute Platform
+   - LangGraph stateful DAG (<0.5ms intent router), parent-child RAG, HITL review, 2FA (SMS OTP & TOTP), SSE updates.
 2. <b>ApexGuard</b>: LLM Gateway & Hybrid RAG Platform
-   - Token-bucket rate limiting, Qdrant + BM25 Reciprocal Rank Fusion, FlashRank cross-encoder, automated eval suite.`,
+   - Token-bucket rate limiting, Qdrant + FAISS + BM25 Reciprocal Rank Fusion, FlashRank cross-encoder, Precision@K/Recall@K/MRR eval suite.`,
 
-    skills: () => `<b>Voice AI:</b> WebSockets, Twilio Media Streams, Faster Whisper, Kokoro, Piper, VAD
-<b>Generative AI:</b> LangGraph, RAG, Reciprocal Rank Fusion, Qdrant, FAISS, Cross-Encoders, Ollama
-<b>Backend & Cloud:</b> FastAPI, AsyncIO, Docker, Kubernetes, PostgreSQL, Linux, Git
-<b>Languages:</b> Python, SQL, JavaScript, C#`,
+    skills: () => `<b>Voice AI:</b> Twilio Media Streams, WebSockets, Faster Whisper, NeMo Parakeet, Kokoro, Piper, ElevenLabs, VAD
+<b>Generative AI:</b> LangGraph, Hybrid RAG (BM25 + RRF), FlashRank Cross-Encoder, Qdrant, FAISS, Ollama, Hugging Face
+<b>Backend & Infra:</b> FastAPI, AsyncIO, SSE, Docker, Kubernetes, PostgreSQL, SQLite, Linux, Git
+<b>Languages:</b> Python, SQL, JavaScript, C# (Familiar)`,
 
     contact: () => `• Email: <a href="mailto:abhinavkuppasad@gmail.com" class="term-prompt">abhinavkuppasad@gmail.com</a>
 • Phone: +91 8999681766
 • LinkedIn: <a href="https://www.linkedin.com/in/abhinav-kuppasad" target="_blank" class="term-prompt">linkedin.com/in/abhinav-kuppasad</a>
 • GitHub: <a href="https://github.com/27-Abhi" target="_blank" class="term-prompt">github.com/27-Abhi</a>`,
 
-    hire: () => `Ready to build high-scale, low-latency AI systems together!
-Open to AI/ML Engineer, Voice AI Engineer, and GenAI roles in Bengaluru, Hybrid, or Remote.
+    hire: () => `Ready to build production voice, agentic, and RAG systems together!
+Open to AI/ML Engineer, Voice AI Engineer, and GenAI roles (Working remotely from India / Hybrid / Relocation).
 Drop a note at <a href="mailto:abhinavkuppasad@gmail.com" class="term-prompt">abhinavkuppasad@gmail.com</a>.`,
 
     clear: () => {
